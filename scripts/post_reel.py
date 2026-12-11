@@ -87,6 +87,10 @@ def post_one(folder: pathlib.Path) -> dict:
     else:
         raise GraphError("Instagram did not finish processing within 10 minutes")
 
+    if folder.name.startswith("test-"):
+        # Test folders: prove Instagram can fetch and process the video, never publish.
+        return {"test": True, "container": container, "note": "processed FINISHED, not published"}
+
     media_id = graph("POST", f"{IG_USER_ID}/media_publish", creation_id=container)["id"]
     info = graph("GET", media_id, fields="permalink")
     return {"media_id": media_id, "permalink": info.get("permalink")}
@@ -111,7 +115,7 @@ def main():
             for f in folder.iterdir():
                 f.unlink()
             folder.rmdir()
-            print(f"  posted: {record['permalink']}")
+            print(f"  done: {record.get('permalink') or record.get('note')}")
         except Exception as e:  # keep the folder so it can be retried
             failed += 1
             record.update(status="failed", error=str(e))
