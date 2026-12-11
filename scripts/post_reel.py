@@ -60,7 +60,8 @@ def graph(method, path, **params):
 
 
 def post_one(folder: pathlib.Path) -> dict:
-    video = folder / "reel.mp4"
+    mp4s = sorted(folder.glob("*.mp4"))
+    video = mp4s[0] if mp4s else folder / "reel.mp4"
     caption_file = folder / "caption.txt"
     if not video.exists() or not caption_file.exists():
         raise GraphError("folder needs both reel.mp4 and caption.txt")
@@ -100,8 +101,8 @@ def main():
     failed = 0
     for folder in folders:
         reel_id = folder.name
-        if not (folder / "reel.mp4").exists() or not (folder / "caption.txt").exists():
-            print(f"Waiting on {reel_id}: needs both reel.mp4 and caption.txt")
+        if not list(folder.glob("*.mp4")) or not (folder / "caption.txt").exists():
+            print(f"Waiting on {reel_id}: needs an .mp4 and caption.txt")
             continue
         print(f"Posting {reel_id}")
         record = {"reel_id": reel_id, "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
