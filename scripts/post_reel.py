@@ -100,6 +100,9 @@ def main():
     failed = 0
     for folder in folders:
         reel_id = folder.name
+        if not (folder / "reel.mp4").exists() or not (folder / "caption.txt").exists():
+            print(f"Waiting on {reel_id}: needs both reel.mp4 and caption.txt")
+            continue
         print(f"Posting {reel_id}")
         record = {"reel_id": reel_id, "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         try:
