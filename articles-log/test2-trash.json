@@ -1,0 +1,9 @@
+{
+  "id": "test2-trash",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "trashed": 586,
+  "result": "ok",
+  "finished_at": "2026-12-23T01:23:16Z"
+}
