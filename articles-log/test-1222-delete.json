@@ -1,0 +1,9 @@
+{
+  "id": "test-1222-delete",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "deleted": 584,
+  "result": "ok",
+  "finished_at": "2026-12-23T01:19:33Z"
+}
