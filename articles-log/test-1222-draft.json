@@ -1,0 +1,16 @@
+{
+  "id": "test-1222-draft",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "media_id": 583,
+  "post_id": 584,
+  "meta": "ok",
+  "post_status": "draft",
+  "link": "https://currentaffair247.com/?p=584",
+  "date": "2026-12-22T20:18:51",
+  "date_gmt": "2026-12-23T01:18:51",
+  "featured_media": 583,
+  "result": "ok",
+  "finished_at": "2026-12-23T01:18:51Z"
+}
