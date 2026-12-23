@@ -20,3 +20,11 @@ account owner. Re-run the workflow from the Actions tab to retry.
 - `IG_USER_ID`: Instagram business account ID
 
 No PC needs to be on: everything runs on GitHub.
+
+## Website articles (currentaffair247.com)
+
+Pushing `articles/<id>/article.json` starts the **Publish website articles** workflow.
+It uploads the photo, saves the article and SEO fields in WordPress, and writes the
+result to `articles-log/<id>.json`. Format: see `scripts/post_article.py`.
+
+Secrets: `WP_USER` (WordPress username) and `WP_APP_PASSWORD` (WordPress Application Password).
