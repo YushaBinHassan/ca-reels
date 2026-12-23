@@ -3,7 +3,7 @@
 
 articles/<id>/article.json fields:
   action   "save" (default: create, or update when post_id is set),
-           "check" (login test only), "read" (block markup of a published post) or "delete_draft" (needs post_id; drafts only)
+           "check" (login test only), "trash" (needs post_id and expect_slug; recoverable), "read" (block markup of a published post) or "delete_draft" (needs post_id; drafts only)
   post_id  existing post to update
   post     WordPress fields: title, slug, content, excerpt, categories, status, date, featured_media
   image    optional {url | file, filename, alt, caption}; becomes the featured image
@@ -94,6 +94,13 @@ def run(folder, out):
             raise RuntimeError("refusing to read: post is not published")
         out.update(post_id=pid, title=cur["title"]["raw"], excerpt=cur["excerpt"]["raw"],
                    content=cur["content"]["raw"])
+        return
+    if action == "trash":  # recoverable in WordPress for 30 days
+        cur = api("GET", f"/wp/v2/posts/{pid}?context=edit")
+        if job.get("expect_slug") != cur["slug"]:
+            raise RuntimeError("refusing to trash: expect_slug does not match")
+        api("DELETE", f"/wp/v2/posts/{pid}")
+        out["trashed"] = pid
         return
     if action != "save":
         raise RuntimeError("unknown action")
