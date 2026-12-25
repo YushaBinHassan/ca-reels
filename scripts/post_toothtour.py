@@ -32,9 +32,9 @@ def main(step):
     save = lambda **k: (rec.update(k, time_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), log.write_text(json.dumps(rec, indent=2) + "\n"))
     try:
         if step == "prepare":
-            if rec.get("status") == "ready":
+            if rec.get("status") == "ready" and rec.get("ai_label"):
                 return 0
-            cid = graph("POST", f"{IG}/media", media_type="REELS", caption=item["caption"], share_to_feed="true", thumb_offset="700",
+            cid = graph("POST", f"{IG}/media", media_type="REELS", caption=item["caption"], share_to_feed="true", thumb_offset="700", is_ai_generated="true",
                         video_url=f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/toothtour/videos/{item['video']}")["id"]
             for _ in range(60):
                 time.sleep(10)
@@ -45,7 +45,7 @@ def main(step):
                     raise GraphError(f"processing {s}")
             else:
                 raise GraphError("processing took over 10 minutes")
-            rec.pop("error", None); save(status="ready", container=cid)
+            rec.pop("error", None); save(status="ready", container=cid, ai_label=True)
         else:
             if rec.get("status") != "ready":
                 raise GraphError(rec.get("error", "video was not prepared"))
