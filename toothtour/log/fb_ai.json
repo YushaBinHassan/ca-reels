@@ -1,0 +1,6 @@
+{
+  "2026-12-26": {
+    "status": "failed",
+    "error": "upload: {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 503 Service Unavailable\"}}"
+  }
+}
