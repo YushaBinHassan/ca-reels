@@ -28,6 +28,7 @@ jobs:
             toothtour/schedule.json
             toothtour/fb_run.txt
             toothtour/log
+            toothtour/videos
           sparse-checkout-cone-mode: false
       - name: Schedule
         run: python3 scripts/fb_toothtour.py

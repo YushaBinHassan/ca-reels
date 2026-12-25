@@ -29,9 +29,10 @@ for d in (ROOT / "fb_run.txt").read_text().split():
             raise pr.GraphError("too close to posting time")
         s = pr.graph("POST", f"{PAGE}/video_reels", upload_phase="start")
         vid = s["video_id"]
-        req = urllib.request.Request(s["upload_url"], data=b"", method="POST", headers={
-            "Authorization": "OAuth " + pr.TOKEN,
-            "file_url": f"https://raw.githubusercontent.com/{pr.REPO}/{pr.BRANCH}/toothtour/videos/{x['video']}"})
+        blob = (ROOT / "videos" / x["video"]).read_bytes()
+        req = urllib.request.Request(s["upload_url"], data=blob, method="POST", headers={
+            "Authorization": "OAuth " + pr.TOKEN, "offset": "0", "file_size": str(len(blob)),
+            "Content-Type": "application/octet-stream"})
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 up = json.loads(r.read())
