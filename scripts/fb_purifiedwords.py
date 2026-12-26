@@ -12,6 +12,7 @@ import post_reel as pr
 PAGE = "201999183236263"  # Purified Words only
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "purifiedwords"
 LOG = ROOT / "log" / "fb_ai.json"
+LOG.parent.mkdir(exist_ok=True)
 
 done = json.loads(LOG.read_text()) if LOG.exists() else {}
 items = {x["date"]: x for x in json.loads((ROOT / "schedule.json").read_text("utf-8"))}
