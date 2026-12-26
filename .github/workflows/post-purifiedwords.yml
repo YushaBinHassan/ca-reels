@@ -1,0 +1,59 @@
+name: Post Purified Words reel to Instagram
+
+# Starts early and waits until 8:00 PM New York time. Later runs are backups:
+# they do nothing if today's reel is already posted.
+on:
+  schedule:
+    - cron: "23 23 * * *"
+    - cron: "17 0 * * *"
+    - cron: "19 1 * * *"
+    - cron: "23 2 * * *"
+  push:
+    branches: [main]
+    paths: ["purifiedwords/run.txt"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-purifiedwords
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            purifiedwords/schedule.json
+            purifiedwords/log
+          sparse-checkout-cone-mode: false
+      - name: Prepare
+        id: prepare
+        continue-on-error: true
+        run: python3 scripts/post_purifiedwords.py prepare
+      - name: Save status
+        run: &save |
+          git config user.name "ca-reels bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add purifiedwords/log 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Purified Words log"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Publish at 8:00 PM ET
+        id: publish
+        continue-on-error: true
+        run: python3 scripts/post_purifiedwords.py publish
+      - name: Save result
+        run: *save
+      - name: Fail the run if the reel did not post
+        if: steps.publish.outcome == 'failure'
+        run: exit 1
