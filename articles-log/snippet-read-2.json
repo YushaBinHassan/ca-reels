@@ -1,0 +1,9 @@
+{
+  "id": "snippet-read-2",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "result": "failed",
+  "error": "expected exactly one snippet named 'CA \u2013 Articles: Reviewed by H. J. Siddiqui', found 0; names: 1=Make upload filenames lowercase | 2=Disable admin bar | 3=Allow smilies | 4=Current year | 5=Homepage: stop repeated stories | 6=Homepage: load first images eagerly (LCP) | 7=Rank Math: allow SEO fields over REST | 8=Articles: photo under headline, share links + newsletter box | 9=Newsletter exit pop-up | 10=CA \u2013 301 redirects for old URLs (/home",
+  "finished_at": "2026-12-27T03:26:24Z"
+}
