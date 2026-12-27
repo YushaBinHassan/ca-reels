@@ -1,0 +1,9 @@
+{
+  "id": "snippet-read-1",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "result": "failed",
+  "error": "expected exactly one snippet named 'CA \u2013 Articles: Reviewed by H. J. Siddiqui', found 0",
+  "finished_at": "2026-12-27T03:25:54Z"
+}
