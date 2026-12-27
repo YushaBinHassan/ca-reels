@@ -100,7 +100,7 @@ def run(folder, out):
         lst = api("GET", "/code-snippets/v1/snippets")
         hits = [x for x in lst if x.get("name") == name]
         if len(hits) != 1:
-            raise RuntimeError(f"expected exactly one snippet named {name!r}, found {len(hits)}")
+            raise RuntimeError(f"expected exactly one snippet named {name!r}, found {len(hits)}; names: " + " | ".join(str(x.get("id")) + "=" + str(x.get("name")) for x in lst)[:350])
         sn = hits[0]
         out.update(snippet_id=sn["id"], snippet_active=sn.get("active"), snippet_scope=sn.get("scope"),
                    snippet_code=sn.get("code"))
