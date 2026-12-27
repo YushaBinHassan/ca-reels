@@ -3,7 +3,7 @@
 
 articles/<id>/article.json fields:
   action   "save" (default: create, or update when post_id is set),
-           "check" (login test only), "trash" (needs post_id and expect_slug; recoverable), "read" (block markup of a published post) or "delete_draft" (needs post_id; drafts only)
+           "check" (login test only), "trash" (needs post_id and expect_slug; recoverable), "read" (block markup of a published post), "snippet_read"/"snippet_write" (one named Code Snippets snippet; write needs expect_old_code and new_code) or "delete_draft" (needs post_id; drafts only)
   post_id  existing post to update
   post     WordPress fields: title, slug, content, excerpt, categories, status, date, featured_media
   image    optional {url | file, filename, alt, caption}; becomes the featured image
@@ -94,6 +94,22 @@ def run(folder, out):
             raise RuntimeError("refusing to read: post is not published")
         out.update(post_id=pid, title=cur["title"]["raw"], excerpt=cur["excerpt"]["raw"],
                    content=cur["content"]["raw"])
+        return
+    if action in ("snippet_read", "snippet_write"):  # Code Snippets plugin; approved by Hajra Dec 26, 2026
+        name = job["snippet_name"]  # exact snippet name, e.g. "CA – Articles: Reviewed by H. J. Siddiqui"
+        lst = api("GET", "/code-snippets/v1/snippets")
+        hits = [x for x in lst if x.get("name") == name]
+        if len(hits) != 1:
+            raise RuntimeError(f"expected exactly one snippet named {name!r}, found {len(hits)}")
+        sn = hits[0]
+        out.update(snippet_id=sn["id"], snippet_active=sn.get("active"), snippet_scope=sn.get("scope"),
+                   snippet_code=sn.get("code"))
+        if action == "snippet_write":
+            if job.get("expect_old_code") != sn.get("code"):
+                raise RuntimeError("refusing to write: current snippet code differs from expect_old_code")
+            api("PUT", f"/code-snippets/v1/snippets/{sn['id']}", {"code": job["new_code"]})
+            new = api("GET", f"/code-snippets/v1/snippets/{sn['id']}")
+            out.update(snippet_code_after=new.get("code"), snippet_active_after=new.get("active"))
         return
     if action == "trash":  # recoverable in WordPress for 30 days
         cur = api("GET", f"/wp/v2/posts/{pid}?context=edit")
