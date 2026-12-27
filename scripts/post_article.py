@@ -98,9 +98,9 @@ def run(folder, out):
     if action in ("snippet_read", "snippet_write"):  # Code Snippets plugin; approved by Hajra Dec 26, 2026
         name = job["snippet_name"]  # exact snippet name, e.g. "CA – Articles: Reviewed by H. J. Siddiqui"
         lst = api("GET", "/code-snippets/v1/snippets")
-        hits = [x for x in lst if x.get("name") == name]
+        hits = [x for x in lst if (name in str(x.get("name")) if job.get("name_contains") else x.get("name") == name)]
         if len(hits) != 1:
-            raise RuntimeError(f"expected exactly one snippet named {name!r}, found {len(hits)}; names: " + " | ".join(str(x.get("id")) + "=" + str(x.get("name")) for x in lst)[:350])
+            raise RuntimeError(f"expected exactly one snippet named {name!r}, found {len(hits)}; names: " + " | ".join(str(x.get("id")) + "=" + str(x.get("name")) for x in lst)[-500:])
         sn = hits[0]
         out.update(snippet_id=sn["id"], snippet_active=sn.get("active"), snippet_scope=sn.get("scope"),
                    snippet_code=sn.get("code"))
