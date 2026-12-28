@@ -1,12 +1,13 @@
-"""Post today's Tooth Tour reel to Instagram (@tooth.tour) at 7:00 PM New York time.
+"""Post today's Tooth Tour reel to Instagram (@tooth.tour) at its New York posting time.
 
 Separate from post_reel.py: uses only toothtour/. No Claude session or PC needed.
-    toothtour/schedule.json   [{date, video, caption}]  one entry per New York date
+    toothtour/schedule.json   [{date, video, caption, time}]  one entry per New York date
+                              time is "HH:MM" New York, 19:00 if missing
     toothtour/videos/         the 9:16 MP4 files
     toothtour/log/<date>.json result: ready -> posted, or failed
 
   post_toothtour.py prepare   upload the video to Instagram (unpublished)
-  post_toothtour.py publish   wait until 7:00 PM, check for duplicates, publish
+  post_toothtour.py publish   wait until the posting time, check for duplicates, publish
 """
 import datetime as dt, json, os, pathlib, sys, time
 from zoneinfo import ZoneInfo
@@ -49,7 +50,8 @@ def main(step):
         else:
             if rec.get("status") != "ready":
                 raise GraphError(rec.get("error", "video was not prepared"))
-            at = now().replace(hour=19, minute=0, second=0, microsecond=0)
+            hh, mm = map(int, item.get("time", "19:00").split(":"))
+            at = now().replace(hour=hh, minute=mm, second=0, microsecond=0)
             while now() < at:
                 time.sleep(min(60, max(1, (at - now()).total_seconds())))
             for m in graph("GET", f"{IG}/media", fields="caption,permalink", limit="25").get("data", []):

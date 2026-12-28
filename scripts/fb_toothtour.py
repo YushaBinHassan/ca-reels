@@ -1,4 +1,4 @@
-"""Schedule Tooth Tour Facebook Reels (7:00 PM New York) with the AI label on.
+"""Schedule Tooth Tour Facebook Reels (New York time from schedule.json, 19:00 if missing) with the AI label on.
 
 Only the Tooth Tour Page. Dates come from toothtour/fb_run.txt, one per line.
 Never publishes right away and never deletes. Results: toothtour/log/fb_ai.json
@@ -23,7 +23,7 @@ for d in (ROOT / "fb_run.txt").read_text().split():
     if done.get(d, {}).get("status") == "scheduled":
         print(d, "already scheduled"); continue
     x = items[d]
-    at = dt.datetime.fromisoformat(d + "T19:00:00").replace(tzinfo=ZoneInfo("America/New_York"))
+    at = dt.datetime.fromisoformat(f"{d}T{x.get('time', '19:00')}:00").replace(tzinfo=ZoneInfo("America/New_York"))
     try:
         if at.timestamp() < time.time() + 1200:
             raise pr.GraphError("too close to posting time")
