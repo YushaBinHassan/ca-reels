@@ -30,17 +30,19 @@
   },
   "2026-12-30": {
     "status": "scheduled",
-    "video_id": "1860706618314493",
-    "post_id": "122097920937600679",
+    "video_id": "5044686379095830",
+    "post_id": "122101652913600679",
     "video": "Dental_Implant_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1860706618314493"
   },
   "2026-12-31": {
     "status": "scheduled",
-    "video_id": "1518702323658898",
-    "post_id": "122097921051600679",
+    "video_id": "936074322929089",
+    "post_id": "122101653111600679",
     "video": "Braces_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1518702323658898"
   },
   "2026-12-25": {
     "status": "scheduled",
@@ -51,37 +53,49 @@
   },
   "2027-01-01": {
     "status": "scheduled",
-    "video_id": "1440551554570512",
-    "post_id": "122100689163600679",
+    "video_id": "1714479980059314",
+    "post_id": "122101653345600679",
     "video": "Bleeding_Gums_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1440551554570512"
   },
   "2027-01-02": {
     "status": "scheduled",
-    "video_id": "1874835403969604",
-    "post_id": "122100689211600679",
+    "video_id": "1699516171723722",
+    "post_id": "122101653543600679",
     "video": "Bad_Breath_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1874835403969604"
   },
   "2027-01-03": {
     "status": "scheduled",
-    "video_id": "1508957564514338",
-    "post_id": "122100689241600679",
+    "video_id": "4771768916476724",
+    "post_id": "122101653663600679",
     "video": "Cold_Sensitivity_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1508957564514338"
   },
   "2027-01-04": {
     "status": "scheduled",
-    "video_id": "1743634427386729",
-    "post_id": "122100689289600679",
+    "video_id": "1195212972904122",
+    "post_id": "122101653813600679",
     "video": "Never_Floss_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "1743634427386729"
   },
   "2027-01-05": {
     "status": "scheduled",
-    "video_id": "1708287287419244",
-    "post_id": "122100689433600679",
+    "video_id": "2416819369094369",
+    "post_id": "122101653873600679",
     "video": "Brushing_Too_Hard_Reel.mp4",
+    "ai_label_sent": true,
+    "replaced_video_id": "1708287287419244"
+  },
+  "2027-01-07": {
+    "status": "scheduled",
+    "video_id": "1721274206038249",
+    "post_id": "122101653975600679",
+    "video": "Cracked_Tooth_Crown_Reel.mp4",
     "ai_label_sent": true
   }
 }
