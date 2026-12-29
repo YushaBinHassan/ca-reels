@@ -22,10 +22,11 @@
   },
   "2026-12-29": {
     "status": "scheduled",
-    "video_id": "2003631601087964",
-    "post_id": "122097920835600679",
+    "video_id": "2131453520840243",
+    "post_id": "122101652733600679",
     "video": "Deep_Cleaning_Reel.mp4",
-    "ai_label_sent": true
+    "ai_label_sent": true,
+    "replaced_video_id": "2003631601087964"
   },
   "2026-12-30": {
     "status": "scheduled",
