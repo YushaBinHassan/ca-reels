@@ -1,6 +1,0 @@
-{
-  "action": "page_edit",
-  "page_slug": "contact",
-  "pattern": "(<strong>CurrentAffair247</strong>\\s*<br ?/?>)[^<]*<br ?/?>[^<]*USA",
-  "replacement": "\\1Florida, USA"
-}
