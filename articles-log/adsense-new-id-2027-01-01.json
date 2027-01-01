@@ -1,0 +1,14 @@
+{
+  "id": "adsense-new-id-2027-01-01",
+  "login": "ok",
+  "can_publish": true,
+  "can_upload": true,
+  "snippet_id": 22,
+  "snippet_active": true,
+  "snippet_scope": "front-end",
+  "snippet_code": "add_action( 'init', function () {\n    $path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );\n    if ( '/ads.txt' !== $path ) {\n        return;\n    }\n    do_action( 'litespeed_control_set_nocache', 'ads.txt' );\n    status_header( 200 );\n    header( 'Content-Type: text/plain; charset=utf-8' );\n    echo \"google.com, pub-8676383196607066, DIRECT, f08c47fec0942fa0\\n\";\n    exit;\n}, 0 );\n",
+  "snippet_code_after": "add_action( 'init', function () {\n    $path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );\n    if ( '/ads.txt' !== $path ) {\n        return;\n    }\n    do_action( 'litespeed_control_set_nocache', 'ads.txt' );\n    status_header( 200 );\n    header( 'Content-Type: text/plain; charset=utf-8' );\n    echo \"google.com, pub-3658407652229181, DIRECT, f08c47fec0942fa0\\n\";\n    exit;\n}, 0 );\n\n// AdSense site code (account connected by publisher ID, not through Site Kit).\nadd_action( 'wp_head', function () {\n    echo '<meta name=\"google-adsense-account\" content=\"ca-pub-3658407652229181\">' . \"\\n\";\n    echo '<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3658407652229181\" crossorigin=\"anonymous\"></script>' . \"\\n\";\n}, 2 );\n\n// Clear the page cache once, so every page shows the code above.\nadd_action( 'init', function () {\n    if ( 'pub-3658407652229181' !== get_option( 'ca_adsense_cache_cleared' ) ) {\n        update_option( 'ca_adsense_cache_cleared', 'pub-3658407652229181' );\n        do_action( 'litespeed_purge_all' );\n    }\n}, 20 );\n",
+  "snippet_active_after": true,
+  "result": "ok",
+  "finished_at": "2027-01-01T05:49:43Z"
+}
