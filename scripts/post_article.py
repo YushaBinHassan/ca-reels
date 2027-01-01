@@ -4,6 +4,7 @@
 articles/<id>/article.json fields:
   action   "save" (default: create, or update when post_id is set),
            "check" (login test only), "trash" (needs post_id and expect_slug; recoverable), "read" (block markup of a published post), "snippet_read"/"snippet_write" (one named Code Snippets snippet; write needs expect_old_code and new_code) or "delete_draft" (needs post_id; drafts only)
+           "ads_txt": create the one snippet that serves /ads.txt (publisher_id)
            "page_edit": one small text replacement on the About or Contact page (page_slug, pattern, replacement; needs exactly one match; page text is never logged)
   post_id  existing post to update
   post     WordPress fields: title, slug, content, excerpt, categories, status, date, featured_media
@@ -111,6 +112,27 @@ def run(folder, out):
             api("PUT", f"/code-snippets/v1/snippets/{sn['id']}", {"code": job["new_code"]})
             new = api("GET", f"/code-snippets/v1/snippets/{sn['id']}")
             out.update(snippet_code_after=new.get("code"), snippet_active_after=new.get("active"))
+        return
+    if action == "ads_txt":  # serves /ads.txt from one fixed snippet; approved by Hajra Jan 1, 2027
+        pub = job["publisher_id"]
+        if not re.fullmatch(r"pub-[0-9]{16}", pub):
+            raise RuntimeError("publisher_id is not valid")
+        name = "CA – ads.txt (Google AdSense)"
+        if any(x.get("name") == name for x in api("GET", "/code-snippets/v1/snippets")):
+            raise RuntimeError("the ads.txt snippet already exists")
+        code = ("add_action( 'init', function () {\n"
+                "    $path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );\n"
+                "    if ( '/ads.txt' !== $path ) {\n        return;\n    }\n"
+                "    do_action( 'litespeed_control_set_nocache', 'ads.txt' );\n"
+                "    status_header( 200 );\n"
+                "    header( 'Content-Type: text/plain; charset=utf-8' );\n"
+                f"    echo \"google.com, {pub}, DIRECT, f08c47fec0942fa0\\n\";\n"
+                "    exit;\n}, 0 );\n")
+        sn = api("POST", "/code-snippets/v1/snippets", {
+            "name": name, "code": code, "scope": "front-end", "active": True,
+            "desc": "Shows the AdSense line at /ads.txt. To undo: deactivate."})
+        out.update(snippet_id=sn.get("id"), snippet_active=sn.get("active"), snippet_scope=sn.get("scope"),
+                   snippet_code=sn.get("code"), snippet_error=sn.get("code_error"))
         return
     if action == "page_edit":  # small text fix on two fixed pages; requested by Hajra Dec 31, 2026
         slug = job["page_slug"]
