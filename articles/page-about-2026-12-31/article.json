@@ -1,0 +1,6 @@
+{
+  "action": "page_edit",
+  "page_slug": "about",
+  "pattern": " ?Mailing address: [^<.]*USA\\.",
+  "replacement": ""
+}

@@ -4,13 +4,14 @@
 articles/<id>/article.json fields:
   action   "save" (default: create, or update when post_id is set),
            "check" (login test only), "trash" (needs post_id and expect_slug; recoverable), "read" (block markup of a published post), "snippet_read"/"snippet_write" (one named Code Snippets snippet; write needs expect_old_code and new_code) or "delete_draft" (needs post_id; drafts only)
+           "page_edit": one small text replacement on the About or Contact page (page_slug, pattern, replacement; needs exactly one match; page text is never logged)
   post_id  existing post to update
   post     WordPress fields: title, slug, content, excerpt, categories, status, date, featured_media
   image    optional {url | file, filename, alt, caption}; becomes the featured image
   meta     optional Rank Math meta, e.g. rank_math_focus_keyword, rank_math_description
 Result: articles-log/<id>.json. Credentials come only from the environment.
 """
-import base64, json, os, pathlib, shutil, sys, time
+import base64, json, os, pathlib, re, shutil, sys, time
 import urllib.error, urllib.parse, urllib.request
 
 SITE = "https://currentaffair247.com/wp-json"
@@ -110,6 +111,24 @@ def run(folder, out):
             api("PUT", f"/code-snippets/v1/snippets/{sn['id']}", {"code": job["new_code"]})
             new = api("GET", f"/code-snippets/v1/snippets/{sn['id']}")
             out.update(snippet_code_after=new.get("code"), snippet_active_after=new.get("active"))
+        return
+    if action == "page_edit":  # small text fix on two fixed pages; requested by Hajra Dec 31, 2026
+        slug = job["page_slug"]
+        if slug not in ("about", "contact"):
+            raise RuntimeError("refusing to edit: page is not About or Contact")
+        pages = api("GET", f"/wp/v2/pages?slug={slug}&context=edit")
+        if len(pages) != 1:
+            raise RuntimeError(f"expected one page, found {len(pages)}")
+        raw = pages[0]["content"]["raw"]
+        hits = list(re.finditer(job["pattern"], raw))
+        if len(hits) != 1 or len(hits[0].group(0)) > 200:
+            raise RuntimeError(f"refusing to edit: {len(hits)} matches, or the match is too long")
+        new = hits[0].expand(job["replacement"]).join([raw[:hits[0].start()], raw[hits[0].end():]])
+        api("POST", f"/wp/v2/pages/{pages[0]['id']}", {"content": new})
+        after = api("GET", f"/wp/v2/pages/{pages[0]['id']}?context=edit")
+        out.update(page_id=pages[0]["id"], page_slug=slug, page_status=after["status"],
+                   chars_before=len(raw), chars_after=len(after["content"]["raw"]),
+                   saved_as_sent=after["content"]["raw"] == new)
         return
     if action == "trash":  # recoverable in WordPress for 30 days
         cur = api("GET", f"/wp/v2/posts/{pid}?context=edit")
